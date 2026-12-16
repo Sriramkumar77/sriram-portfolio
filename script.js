@@ -18,6 +18,24 @@
     });
   }
 
+  // Highlight follows the pointer on cards and tiles
+  document.querySelectorAll('.card, .diff__grid li').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--px', `${e.clientX - r.left}px`);
+      el.style.setProperty('--py', `${e.clientY - r.top}px`);
+    });
+  });
+
+  // Background colours change with the section in view
+  const tones = [...document.querySelectorAll('[data-tone]')];
+  if ('IntersectionObserver' in window && tones.length) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) document.body.dataset.tone = e.target.dataset.tone;
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    tones.forEach((t) => io.observe(t));
+  }
+
   if (reduce) return;
 
   // Split each reveal text into words
