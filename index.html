@@ -36,6 +36,9 @@
     <!-- HERO -->
     <section class="hero" data-tone="hero">
       <div class="hero__text">
+        <div class="photo">
+          <img src="assets/sriram.jpg" alt="Sriramkumar M standing beside a railing at night with streetlights behind him" width="853" height="1280" fetchpriority="high">
+        </div>
         <p class="hero__hi">Hi, I'm Sriram, a product designer from Tamil Nadu.</p>
         <h1 class="hero__title">
           <span class="line"><span>I turn messy</span></span>
@@ -46,19 +49,18 @@
         <div class="hero__cta">
           <a class="btn btn--ink" href="#work">See my work</a>
           <a class="btn btn--line" href="#contact">Say hi</a>
+          <a class="btn btn--line" href="assets/Sriramkumar-M-Resume.pdf" download>Resume</a>
         </div>
       </div>
 
       <div class="hero__stage">
-        <div class="photo">
-          <img data-speed="-0.12" src="assets/sriram.jpg" alt="Sriramkumar M standing beside a railing at night with streetlights behind him" width="853" height="1280" fetchpriority="high">
-        </div>
         <div class="fact fact--a" data-speed="0.18"><b>2.5</b> years</div>
         <div class="fact fact--b" data-speed="-0.2"><b>2</b> products built 0→1</div>
         <div class="fact fact--c" data-speed="0.28"><b>1</b> design system</div>
       </div>
     </section>
 
+    <div class="sheet">
     <!-- BELIEF -->
     <section class="belief" aria-label="How I think">
       <p class="belief__text" data-reveal>Strategy before screens. Know who uses it, what they are stuck on, and what better means. Then open Figma.</p>
@@ -74,7 +76,7 @@
       <div class="stack">
 
         <!-- SmartStay: filled from LinkedIn and your brief. Add a cover and a link. -->
-        <article class="card" style="--i:0" id="smartstay">
+        <article class="card card--wide" style="--i:0" id="smartstay">
           <div class="card__info">
             <h3>SmartStay</h3>
             <p class="card__cat">Hostel and PG management SaaS</p>
@@ -90,9 +92,10 @@
             </ul>
             <a class="card__link" href="#" aria-disabled="true">Case study link</a>
           </div>
-          <div class="card__media" data-ghost="SmartStay">
-            <div class="card__inner" data-speed="0.06"></div>
-            <span class="card__drop">Cover image or looping video</span>
+          <div class="card__media">
+            <div class="card__inner" data-speed="0.04">
+              <img src="assets/smartstay.png" alt="SmartStay admin dashboard on desktop and tenant app on mobile, under the line From Chaos to Control" width="1920" height="1080" loading="lazy">
+            </div>
           </div>
         </article>
 
@@ -292,19 +295,46 @@
     <!-- CONTACT -->
     <section class="contact" id="contact" aria-labelledby="contact-title" data-tone="contact">
       <div class="contact__box">
-        <h2 id="contact-title">Have a product challenge? Let's talk.</h2>
-        <p class="contact__sub">Tell me what feels slow, confusing or messy. I'll tell you how I'd simplify it.</p>
-        <a class="contact__mail" href="mailto:raam.uix@gmail.com">raam.uix@gmail.com</a>
-        <div class="contact__row">
-          <button class="btn btn--lamp" type="button" id="copy" data-text="raam.uix@gmail.com">Copy email</button>
-          <a class="btn btn--ghost" href="tel:+917604984118">Call 7604984118</a>
-          <a class="btn btn--ghost" href="https://wa.me/917604984118">WhatsApp</a>
-          <a class="btn btn--ghost" href="https://www.linkedin.com/in/sriramkumar77/">LinkedIn</a>
-          <a class="btn btn--ghost" href="https://github.com/Sriramkumar77">GitHub</a>
+        <div class="contact__left">
+          <h2 id="contact-title">Have a product challenge? Let's talk.</h2>
+          <p class="contact__sub">Tell me what feels slow, confusing or messy. I'll tell you how I'd simplify it.</p>
+          <div class="contact__direct">
+            <h3>Prefer a direct conversation?</h3>
+            <a class="contact__mail" href="mailto:raam.uix@gmail.com">raam.uix@gmail.com</a>
+            <div class="contact__row">
+              <button class="btn btn--lamp" type="button" id="copy" data-text="raam.uix@gmail.com">Copy email</button>
+              <a class="btn btn--ghost" href="tel:+917604984118">Call 7604984118</a>
+              <a class="btn btn--ghost" href="https://wa.me/917604984118">WhatsApp</a>
+              <a class="btn btn--ghost" href="assets/Sriramkumar-M-Resume.pdf" download>Resume</a>
+              <a class="btn btn--ghost" href="https://www.linkedin.com/in/sriramkumar77/">LinkedIn</a>
+              <a class="btn btn--ghost" href="https://github.com/Sriramkumar77">GitHub</a>
+            </div>
+            <p class="sr" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
         </div>
-        <p class="sr" id="copy-status" role="status" aria-live="polite"></p>
+
+        <form class="cform" id="cform" action="mailto:raam.uix@gmail.com" method="post" enctype="text/plain" data-endpoint="" novalidate>
+          <h3>Send me a message</h3>
+          <p class="cform__sub">Tell me a little about what you have in mind.</p>
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="What should I call you?" required>
+          <label for="cf-email">Email address</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label for="cf-topic">What would you like to discuss?</label>
+          <select id="cf-topic" name="topic">
+            <option>A full-time role</option>
+            <option>A project or collaboration</option>
+            <option>Just saying hi</option>
+          </select>
+          <label for="cf-msg">Your message</label>
+          <textarea id="cf-msg" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="cform__send" type="submit">Send message</button>
+          <p class="cform__status" id="cform-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="foot">

@@ -20,6 +20,46 @@
     });
   }
 
+  // ---- Contact form: POST to data-endpoint if set (Formspree etc.), else open the email app
+  const form = document.getElementById('cform');
+  if (form) {
+    const note = document.getElementById('cform-status');
+    const send = form.querySelector('.cform__send');
+    const say = (t, bad) => { note.textContent = t; note.classList.toggle('err', !!bad); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      if (f.get('company')) return;
+      const name = String(f.get('name') || '').trim();
+      const email = String(f.get('email') || '').trim();
+      const msg = String(f.get('message') || '').trim();
+      const fields = [['name', name], ['email', /^\S+@\S+\.\S+$/.test(email) ? email : ''], ['message', msg]];
+      let first = null;
+      for (const [k, v] of fields) {
+        const el = form.elements[k];
+        el.classList.toggle('bad', !v);
+        if (!v && !first) first = el;
+      }
+      if (first) { say('Please fill the highlighted fields.', true); first.focus(); return; }
+      const topic = String(f.get('topic') || '');
+      const endpoint = form.dataset.endpoint;
+      if (endpoint) {
+        send.disabled = true; say('Sending...');
+        try {
+          const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name, email, topic, message: msg }) });
+          if (!r.ok) throw new Error(r.status);
+          form.reset(); say('Sent. Thanks, I will reply soon.');
+        } catch { say('Could not send. Please email raam.uix@gmail.com directly.', true); }
+        send.disabled = false;
+      } else {
+        const body = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${msg}`;
+        window.location.href = `mailto:raam.uix@gmail.com?subject=${encodeURIComponent('Portfolio message from ' + name)}&body=${encodeURIComponent(body)}`;
+        say('Opening your email app. If nothing opens, write to raam.uix@gmail.com.');
+      }
+    });
+    form.addEventListener('input', (e) => e.target.classList.remove('bad'));
+  }
+
   // ---- Highlight follows the pointer on cards and tiles
   document.querySelectorAll('.card, .diff__grid li').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
@@ -75,7 +115,9 @@
   // ---- Scroll-linked work: progress bar, parallax, word light-up, timeline line
   const bar = document.querySelector('.progress');
   const depth = reduce || window.innerWidth < 720 ? [] : [...document.querySelectorAll('[data-speed]')];
-  const cards = reduce || window.innerWidth < 900 ? [] : [...document.querySelectorAll('.stack .card')];
+  const cards = reduce || window.innerWidth < 900 ? [] : [...document.querySelectorAll('.stack .card:not(.card--wide)')];
+  const hero = document.querySelector('.hero');
+  const heroPinned = !reduce && window.matchMedia('(min-width: 900px) and (min-height: 720px)').matches;
   const ghosts = reduce || window.innerWidth < 720 ? [] : [...document.querySelectorAll('.card__media')];
   const timeline = document.querySelector('.timeline');
   let ticking = false;
@@ -87,7 +129,19 @@
 
     if (bar && max > 0) bar.style.transform = `scaleX(${clamp(window.scrollY / max).toFixed(4)})`;
 
+    // Hero curtain: pinned while the page slides over; it fades and settles back
+    if (hero && heroPinned) {
+      const p = clamp(window.scrollY / vh);
+      hero.style.opacity = clamp(1 - p * 1.25).toFixed(3);
+      hero.style.transform = p > 0 ? `translate3d(0, ${(p * -40).toFixed(1)}px, 0) scale(${(1 - p * 0.05).toFixed(4)})` : '';
+      hero.style.visibility = p >= 1 ? 'hidden' : '';
+    }
+
     for (const el of depth) {
+      if (heroPinned && el.closest('.hero')) {
+        el.style.transform = `translate3d(0, ${(-window.scrollY * parseFloat(el.dataset.speed) * 1.4).toFixed(1)}px, 0)`;
+        continue;
+      }
       const box = el.parentElement.getBoundingClientRect();
       if (box.bottom < -300 || box.top > vh + 300) continue;
       const d = box.top + box.height / 2 - vh / 2;
