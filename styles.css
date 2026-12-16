@@ -550,3 +550,15 @@ body[data-tone="contact"] { --c1: #fbe3d8; --c2: #e6e4fb; --c3: #e3eefb; }
 .card { position: sticky; }
 @media (max-width: 900px) { .card { position: relative; } }
 @media (prefers-reduced-motion: reduce) { .card { position: relative; } }
+
+/* Grain removed from project cards and tiles; kept only on the contact card */
+.card, .diff__grid li { background: rgba(255, 255, 255, .88); }
+.card__media { background: #efeeea; }
+
+.contact__box {
+  background:
+    var(--noise),
+    radial-gradient(60% 90% at 90% 0%, rgba(80, 90, 255, .55), transparent 62%),
+    radial-gradient(55% 80% at 0% 100%, rgba(255, 106, 77, .4), transparent 62%),
+    #171717;
+}
