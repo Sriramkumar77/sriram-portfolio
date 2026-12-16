@@ -392,3 +392,72 @@ body[data-tone="contact"] { --c1: #ffb497; --c2: #b5afff; --c3: #9fd0ff; }
 .aurora i:nth-child(1) { left: -18vmax; top: -22vmax; }
 .aurora i:nth-child(2) { right: -20vmax; top: 4vmax; }
 .aurora i:nth-child(3) { left: 4vmax; bottom: -30vmax; }
+
+/* =====================================================
+   UX layer: progress, active nav, gentle reveals, new sections
+   ===================================================== */
+html { scroll-padding-top: 5.5rem; }
+
+.progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+  background: linear-gradient(90deg, #4f63ff, #b05cff 55%, #ff7a59);
+  transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+
+/* Top bar: links plus one clear action */
+.bar { gap: 1.25rem; }
+.bar__links { margin-left: auto; }
+.bar__links a { position: relative; padding: .3rem 0; }
+.bar__links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
+  background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+}
+.bar__links a[aria-current="true"] { color: var(--ink); }
+.bar__links a[aria-current="true"]::after { transform: scaleX(1); }
+.bar__cta {
+  text-decoration: none; font: 600 .95rem/1 var(--display); color: var(--paper);
+  background: var(--ink); padding: .7rem 1.15rem; border-radius: 999px; transition: transform .2s, background .2s;
+}
+.bar__cta:hover { transform: translateY(-1px); background: #2b2b3a; }
+
+/* Gentle reveal. Only active once the script says it is ready, so nothing hides if JS fails. */
+.rv-ready .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease var(--d, 0ms), transform .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms); }
+.rv-ready .rv.in { opacity: 1; transform: none; }
+
+/* Work heading */
+.work__head { display: grid; gap: .6rem; margin-bottom: 2rem; }
+.work__head .work__title { margin-bottom: 0; }
+.work__lead { color: #444; font-size: 1.3rem; }
+.card__cat { font: 500 1rem var(--display); color: var(--mute); margin-top: -.5rem; }
+.card__media { transition: border-color .3s; }
+.card:hover .card__media { border-color: #b9b4f0; }
+.card__inner img, .card__inner video { transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.card:hover .card__inner img, .card:hover .card__inner video { transform: scale(1.03); }
+
+/* What I bring */
+.what { max-width: var(--max); margin: 0 auto; padding: clamp(5rem, 11vw, 9rem) var(--pad) 0; }
+.what h2 {
+  font-family: var(--display); font-weight: 600; font-variation-settings: "wdth" 90, "opsz" 48;
+  font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -.035em; line-height: 1.05;
+}
+.what__grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; border-top: 1px solid rgba(17, 17, 17, .14); padding-top: 1.6rem; }
+.what__col h3 { font: 600 1.25rem var(--display); letter-spacing: -.02em; margin-bottom: .8rem; }
+.what__col li { padding: .45rem 0; border-bottom: 1px solid rgba(17, 17, 17, .08); font-size: 1.1rem; }
+.what__col li:last-child { border-bottom: 0; }
+
+.diff h2 { max-width: 18ch; }
+
+@media (max-width: 900px) {
+  .what__grid { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media (max-width: 720px) {
+  .bar { padding: .7rem var(--pad); }
+  .bar__links { display: none; }
+  .bar__name { display: inline; margin-right: auto; }
+  .bar { justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress { transition: none; }
+  .rv-ready .rv { opacity: 1; transform: none; transition: none; }
+  .card__inner img, .card__inner video { transition: none; }
+}

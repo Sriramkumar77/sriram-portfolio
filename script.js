@@ -1,8 +1,10 @@
-// Scroll effects: parallax depth, words lighting up, timeline line. All off if the user asks for less motion.
+// Page behaviour: progress bar, active nav, gentle reveals, parallax, background tone.
+// Everything is optional. If this file fails, the page stays fully readable.
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 
-  // Copy email button
+  // ---- Copy email button
   const copy = document.getElementById('copy');
   const status = document.getElementById('copy-status');
   if (copy) {
@@ -18,7 +20,7 @@
     });
   }
 
-  // Highlight follows the pointer on cards and tiles
+  // ---- Highlight follows the pointer on cards and tiles
   document.querySelectorAll('.card, .diff__grid li').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
@@ -27,7 +29,7 @@
     });
   });
 
-  // Background colours change with the section in view
+  // ---- Background colour follows the section in view
   const tones = [...document.querySelectorAll('[data-tone]')];
   if ('IntersectionObserver' in window && tones.length) {
     const io = new IntersectionObserver((entries) => {
@@ -36,27 +38,53 @@
     tones.forEach((t) => io.observe(t));
   }
 
-  if (reduce) return;
+  // ---- Active link in the top bar
+  const links = [...document.querySelectorAll('.bar__links a')];
+  const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  if ('IntersectionObserver' in window) {
+    const nav = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        const a = map.get(e.target.id);
+        if (a) a.setAttribute('aria-current', 'true');
+      }
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    map.forEach((_, id) => { const s = document.getElementById(id); if (s) nav.observe(s); });
+  }
 
-  // Split each reveal text into words
+  // ---- Words: split into spans so they can light up on scroll
   const reveals = [...document.querySelectorAll('[data-reveal]')].map((el) => {
     const text = el.textContent.trim();
     el.setAttribute('aria-label', text);
-    el.innerHTML = text.split(/\s+/).map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+    el.innerHTML = text.split(/\s+/).map((w) => `<span class="w${reduce ? ' on' : ''}" aria-hidden="true">${w}</span>`).join(' ');
     return { el, words: [...el.querySelectorAll('.w')] };
   });
 
-  const depth = [...document.querySelectorAll('[data-speed]')];
+  // ---- Gentle fade-up when blocks enter the screen (skipped for reduced motion)
+  if (!reduce && 'IntersectionObserver' in window) {
+    const items = [...document.querySelectorAll('.rv')];
+    items.forEach((el, i) => el.style.setProperty('--d', `${(i % 3) * 70}ms`));
+    document.documentElement.classList.add('rv-ready');
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach((el) => seen.observe(el));
+  }
+
+  // ---- Scroll-linked work: progress bar, parallax, word light-up, timeline line
+  const bar = document.querySelector('.progress');
+  const depth = reduce || window.innerWidth < 720 ? [] : [...document.querySelectorAll('[data-speed]')];
   const timeline = document.querySelector('.timeline');
   let ticking = false;
-
-  const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 
   function frame() {
     ticking = false;
     const vh = window.innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
 
-    // Parallax: each layer moves at its own speed against the scroll
+    if (bar && max > 0) bar.style.transform = `scaleX(${clamp(window.scrollY / max).toFixed(4)})`;
+
     for (const el of depth) {
       const box = el.parentElement.getBoundingClientRect();
       if (box.bottom < -300 || box.top > vh + 300) continue;
@@ -64,18 +92,18 @@
       el.style.transform = `translate3d(0, ${(d * parseFloat(el.dataset.speed)).toFixed(1)}px, 0)`;
     }
 
-    // Words go from grey to ink as the text crosses the screen
-    for (const { el, words } of reveals) {
-      const r = el.getBoundingClientRect();
-      const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3));
-      const on = Math.round(p * words.length * 1.15);
-      words.forEach((w, i) => w.classList.toggle('on', i < on));
+    if (!reduce) {
+      for (const { el, words } of reveals) {
+        const r = el.getBoundingClientRect();
+        const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3));
+        const on = Math.round(p * words.length * 1.15);
+        words.forEach((w, i) => w.classList.toggle('on', i < on));
+      }
     }
 
-    // Timeline line draws down
     if (timeline) {
       const r = timeline.getBoundingClientRect();
-      timeline.style.setProperty('--draw', clamp((vh * 0.7 - r.top) / r.height).toFixed(3));
+      timeline.style.setProperty('--draw', reduce ? 1 : clamp((vh * 0.7 - r.top) / r.height).toFixed(3));
     }
   }
 

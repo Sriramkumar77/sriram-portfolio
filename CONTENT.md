@@ -1,52 +1,48 @@
-# Content v2 (plain words, from your LinkedIn)
+# Content v3 (plain words)
 
-Rules: short lines. Simple words. Facts only from your LinkedIn and what you told me. No invented numbers.
-Left out on purpose: freelance and internships.
+Rules: short lines, simple words, facts only from you, LinkedIn and your brief. No invented numbers.
+
+## Page path (what a recruiter reads, in order)
+Hero → Belief → Selected work → How I work → What I bring → Why teams like working with me → Experience → About → Contact
 
 ## Hero
-- Hi, I'm Sriram.
+- Hi, I'm Sriram. Product designer, Tamil Nadu.
 - I turn messy workflows into simple screens.
-- Product designer in Tamil Nadu. 2.5 years designing B2B SaaS. Now owning SmartStay end to end at S3 Remotica Technologies.
-- Floating facts: 2.5 years · 2 products built 0→1 · 1 design system
+- 2.5 years designing B2B SaaS. Right now I'm shaping SmartStay at S3 Remotica Technologies, one calm screen at a time.
+- Buttons: See my work · Say hi. Top bar: Let's talk.
 
-## Belief (your LinkedIn banner line)
-Strategy before screens. Know who uses it, what they are stuck on, and what "better" means. Then open Figma.
+## Belief
+Strategy before screens. Know who uses it, what they are stuck on, and what better means. Then open Figma.
 
-## How I work (3 beliefs)
-1. Clear first, pretty second. If the user has to stop and think, the screen is not done.
-2. Learn the work before drawing it. Bills, complaints, expenses, reports. I learn how people do them today, then design the easier way.
-3. Handoff is not the end. I stay with engineering until it ships the way it was designed.
+## Selected work
+Lead line: Start with SmartStay. It's the one I work on every day.
+SmartStay, hostel and PG management SaaS. Lead the design-language upgrade. Built Admin Console and Tenant Mobile App from zero. Run the design system in Figma and keep developers in sync.
+Empty (you fill): Thara Boutique, Chrome extension, Why UI.
 
-## What makes me different
-- I know how it gets built. I studied computer science, so I talk to developers in their language and design things that are realistic to ship.
-- I design the whole product. Admin console on web and tenant app on mobile, for the same business.
-- I build systems, not just screens. Reusable components so the team moves faster.
-- I work with the whole team. Product, Engineering, Sales and Support, from first idea to launch.
+## How I work
+1. Clear first, pretty second.
+2. Learn the work before drawing it.
+3. Handoff is not the end.
+4. Use AI like a pencil.
 
-## Work
-SmartStay (filled from LinkedIn). Thara Boutique, Chrome extension, Why UI (empty, you fill).
+## What I bring
+Product design · Visual and systems · Tools and teamwork (lists, no skill bars)
 
-SmartStay
-- One line: A B2B SaaS platform for property and hostel management, on web and mobile.
-- Role: Product Designer, end to end
-- Year: 2025 to now
-- Problem: Running a property or hostel means many moving parts: tenants, billing, complaints, assets, expenses and reports.
-- What I did: New design language and design system. Admin Console built 0→1. Tenant Mobile App built 0→1.
-- Results: 2 products built 0→1 · 1 design system across web and mobile
+## Why teams like working with me
+I know how it gets built · I design the whole product · I build systems, not just screens · I work with the whole team
 
-## Experience
+## Experience (degree removed)
 - Apr 2025 to now · Product Designer · S3 Remotica Technologies
-  Own the product experience of SmartStay. Admin Console and Tenant Mobile App built 0→1. Redesign with a new design system.
-- Apr 2024 to Mar 2025 · Junior UI/UX Designer · RORIRI Software Solutions
-  Designed web and mobile interfaces. User-centered design for simple, smooth experiences.
-- 2020 to 2024 · BE Computer Science Engineering · SCAD College of Engineering
+- Mar 2024 to Feb 2025 · UI/UX Designer · Roriri Soft
+- Jan to Mar 2024 · UI/UX Design Intern · Feather Softwares
 
 ## About
-I'm Sriramkumar M, a product designer from Tamil Nadu. I studied computer science, then moved into design. That background helps: I understand how products are built, so my designs are easy to ship. Today I design SmartStay, a platform that helps owners run properties and hostels.
+I like to know how a product works underneath. I studied computer science, then moved into design. Today I'm designing SmartStay.
 
 ## Contact
-Let's talk. raam.uix@gmail.com · 7604984118 · WhatsApp · LinkedIn · GitHub
+Have a product challenge? Let's talk. raam.uix@gmail.com · 7604984118 · WhatsApp · LinkedIn · GitHub
 
 ## Check before you publish
-- Roriri dates: you said Mar 2024 to Feb 2025. LinkedIn says Apr 2024 to Mar 2025. The page uses LinkedIn so recruiters see the same dates.
-- The three other project cards are still empty.
+- Roriri dates follow your brief. LinkedIn says Apr 2024 to Mar 2025.
+- Three project cards are still empty.
+- No resume file yet, so there is no Resume button.
