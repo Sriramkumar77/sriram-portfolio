@@ -20,15 +20,13 @@
 
   if (reduce) return;
 
-  // Split the belief text into words
-  const reveal = document.querySelector('[data-reveal]');
-  let words = [];
-  if (reveal) {
-    const text = reveal.textContent.trim();
-    reveal.setAttribute('aria-label', text);
-    reveal.innerHTML = text.split(/\s+/).map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
-    words = [...reveal.querySelectorAll('.w')];
-  }
+  // Split each reveal text into words
+  const reveals = [...document.querySelectorAll('[data-reveal]')].map((el) => {
+    const text = el.textContent.trim();
+    el.setAttribute('aria-label', text);
+    el.innerHTML = text.split(/\s+/).map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+    return { el, words: [...el.querySelectorAll('.w')] };
+  });
 
   const depth = [...document.querySelectorAll('[data-speed]')];
   const timeline = document.querySelector('.timeline');
@@ -49,9 +47,9 @@
     }
 
     // Words go from grey to ink as the text crosses the screen
-    if (words.length) {
-      const r = reveal.getBoundingClientRect();
-      const p = clamp((vh * 0.8 - r.top) / (r.height + vh * 0.3));
+    for (const { el, words } of reveals) {
+      const r = el.getBoundingClientRect();
+      const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3));
       const on = Math.round(p * words.length * 1.15);
       words.forEach((w, i) => w.classList.toggle('on', i < on));
     }

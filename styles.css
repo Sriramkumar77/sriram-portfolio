@@ -71,7 +71,7 @@ ul, ol { list-style: none; }
 .hero__hi { font-family: var(--display); font-weight: 500; font-size: 1.15rem; margin-bottom: 1.25rem; }
 .hero__title {
   font-family: var(--display); font-weight: 500; font-variation-settings: "wdth" 90, "opsz" 96;
-  font-size: clamp(3rem, 7.4vw, 7rem); line-height: .98; letter-spacing: -.045em;
+  font-size: clamp(2.7rem, 6.2vw, 6rem); line-height: .98; letter-spacing: -.045em;
 }
 .hero__title .line { display: block; overflow: hidden; padding-bottom: .08em; }
 .hero__title .line > span { display: block; }
@@ -98,6 +98,7 @@ ul, ol { list-style: none; }
 @media (prefers-reduced-motion: no-preference) {
   .hero__title .line > span { transform: translateY(105%); animation: rise .9s cubic-bezier(.2, .8, .2, 1) forwards; }
   .hero__title .line:nth-child(2) > span { animation-delay: .12s; }
+  .hero__title .line:nth-child(3) > span { animation-delay: .24s; }
   .hero__hi, .hero__lede, .hero__cta, .hero__stage { opacity: 0; animation: fade .8s .5s ease-out forwards; }
   @keyframes rise { to { transform: none; } }
   @keyframes fade { to { opacity: 1; } }
@@ -115,7 +116,7 @@ ul, ol { list-style: none; }
 
 /* ---------- Work: cards stack as you scroll ---------- */
 .work { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
-.work__title, .path h2 {
+.work__title, .path h2, .how h2, .diff h2, .about h2 {
   font-family: var(--display); font-weight: 600; font-variation-settings: "wdth" 90, "opsz" 48;
   font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -.035em; line-height: 1.05;
 }
@@ -163,6 +164,32 @@ ul, ol { list-style: none; }
   font: 500 .85rem var(--display); color: var(--mute); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem;
 }
 
+/* ---------- How I work ---------- */
+.how, .diff, .about { max-width: var(--max); margin: 0 auto; padding: clamp(5rem, 11vw, 9rem) var(--pad) 0; }
+.how__list { margin-top: 2rem; border-top: 1px solid var(--line); }
+.how__row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem 3rem; align-items: baseline; padding: clamp(1.6rem, 4vw, 2.6rem) 0; border-bottom: 1px solid var(--line); }
+.how__big {
+  font-family: var(--display); font-weight: 500; font-variation-settings: "wdth" 90, "opsz" 72;
+  font-size: clamp(1.8rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em;
+}
+.js .how__big .w { color: #cfcfcb; transition: color .3s; }
+.js .how__big .w.on { color: var(--ink); }
+.how__small { color: #555; max-width: 28rem; }
+
+/* ---------- What makes me different ---------- */
+.diff__grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.diff__grid li {
+  display: grid; gap: .7rem; align-content: start; padding: 1.6rem 1.7rem 1.8rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+  transition: border-color .25s, transform .25s;
+}
+.diff__grid li:hover { border-color: var(--ink); transform: translateY(-3px); }
+.diff__grid h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 2.2vw, 1.7rem); letter-spacing: -.025em; line-height: 1.15; }
+.diff__grid p { color: #555; font-size: 1.1rem; }
+
+/* ---------- About ---------- */
+.about__text { margin-top: 1.5rem; display: grid; gap: 1rem; max-width: 36rem; font-size: 1.35rem; }
+
 /* ---------- Experience ---------- */
 .path { max-width: var(--max); margin: 0 auto; padding: clamp(5rem, 11vw, 9rem) var(--pad) 0; }
 .timeline { --draw: 0; position: relative; margin-top: 2.5rem; padding-left: 2rem; display: grid; gap: 2.2rem; }
@@ -173,7 +200,8 @@ ul, ol { list-style: none; }
 .timeline li::before { content: ""; position: absolute; left: -2.4rem; top: .55rem; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
 .timeline time { font-family: var(--display); color: var(--mute); font-weight: 500; font-size: 1rem; }
 .timeline h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 2.4vw, 1.8rem); letter-spacing: -.025em; line-height: 1.15; }
-.timeline p { color: #555; }
+.timeline p { color: #555; margin-top: .4rem; max-width: 36rem; }
+.timeline .co { margin-top: .1rem; color: var(--ink); font-weight: 500; }
 .path__note { margin-top: 2.5rem; max-width: 34rem; font-size: 1.3rem; }
 
 /* ---------- Contact ---------- */
@@ -202,6 +230,8 @@ ul, ol { list-style: none; }
   .card { grid-template-columns: 1fr; min-height: 0; position: static; }
   .card__media { min-height: 220px; order: -1; }
   .timeline li { grid-template-columns: 1fr; gap: .2rem; }
+  .how__row { grid-template-columns: 1fr; }
+  .diff__grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .bar__links { gap: 1rem; }
