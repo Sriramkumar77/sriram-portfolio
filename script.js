@@ -75,6 +75,7 @@
   // ---- Scroll-linked work: progress bar, parallax, word light-up, timeline line
   const bar = document.querySelector('.progress');
   const depth = reduce || window.innerWidth < 720 ? [] : [...document.querySelectorAll('[data-speed]')];
+  const ghosts = reduce || window.innerWidth < 720 ? [] : [...document.querySelectorAll('.card__media')];
   const timeline = document.querySelector('.timeline');
   let ticking = false;
 
@@ -90,6 +91,13 @@
       if (box.bottom < -300 || box.top > vh + 300) continue;
       const d = box.top + box.height / 2 - vh / 2;
       el.style.transform = `translate3d(0, ${(d * parseFloat(el.dataset.speed)).toFixed(1)}px, 0)`;
+    }
+
+    // Project covers: the name inside each frame drifts against the scroll
+    for (const m of ghosts) {
+      const box = m.getBoundingClientRect();
+      if (box.bottom < -200 || box.top > vh + 200) continue;
+      m.style.setProperty('--ty', `${((box.top + box.height / 2 - vh / 2) * -0.14).toFixed(1)}px`);
     }
 
     if (!reduce) {

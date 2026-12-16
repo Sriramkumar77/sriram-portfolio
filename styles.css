@@ -461,3 +461,58 @@ html { scroll-padding-top: 5.5rem; }
   .rv-ready .rv { opacity: 1; transform: none; transition: none; }
   .card__inner img, .card__inner video { transition: none; }
 }
+
+/* =====================================================
+   Calmer colour: far less gradient, one blue accent.
+   Overrides earlier layers on purpose.
+   ===================================================== */
+:root { --pop: #1e45e1; }
+
+/* Background: two quiet washes instead of strong colour */
+body { --c1: #fde6dc; --c2: #e6e4fb; --c3: #e3eefb; }
+body[data-tone="work"]    { --c1: #e6e4fb; --c2: #e3eefb; --c3: #f8e6ee; }
+body[data-tone="how"]     { --c1: #e1f1ec; --c2: #e3eefb; --c3: #ece6fb; }
+body[data-tone="warm"]    { --c1: #fbeedb; --c2: #f8e3ec; --c3: #e6e4fb; }
+body[data-tone="contact"] { --c1: #fbe3d8; --c2: #e6e4fb; --c3: #e3eefb; }
+.aurora i { opacity: .7; }
+
+/* Headline: one flat blue line, no shimmer */
+.line--soft > span {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: var(--pop); animation: rise .9s cubic-bezier(.2, .8, .2, 1) .24s forwards;
+}
+
+/* Photo: soft shadow only */
+.hero__stage::before { display: none; }
+.photo { box-shadow: 0 30px 60px -34px rgba(17, 17, 17, .35); }
+.photo::after { background: none; }
+
+/* Flat buttons */
+.btn--ink, .btn--ink:hover { background: var(--ink); }
+.btn--ink:hover { background: #2b2b2b; }
+.btn--lamp { background: var(--pop); }
+.btn--lamp:hover { background: #3a5df0; }
+.btn::after { background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%); }
+
+/* Progress, numbers, timeline: solid */
+.progress { background: var(--pop); }
+.metrics b:not(.slot) { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); }
+.timeline::after { background: var(--ink); }
+.timeline li::before { border-color: var(--ink); }
+
+/* Cards: plain surface */
+.card, .diff__grid li { background: rgba(255, 255, 255, .86); box-shadow: 0 20px 40px -30px rgba(17, 17, 17, .25); }
+.card__media { background: #efeeea; border-color: #dcdad3; }
+.card:hover .card__media { border-color: var(--pop); }
+.card__media::before { transform: translate(-50%, calc(-54% + var(--ty, 0px))); }
+
+/* Contact: flat dark surface */
+.contact__box {
+  background: #171717;
+  box-shadow: 0 30px 60px -40px rgba(17, 17, 17, .6);
+}
+
+/* Stronger parallax travel on the portrait (JS moves it, the frame crops it) */
+.photo img { height: 126%; margin-top: -13%; }
+
+.contact__sub { color: #b9b9b5; max-width: 34rem; font-size: 1.2rem; }
