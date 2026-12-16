@@ -516,3 +516,37 @@ body[data-tone="contact"] { --c1: #fbe3d8; --c2: #e6e4fb; --c3: #e3eefb; }
 .photo img { height: 126%; margin-top: -13%; }
 
 .contact__sub { color: #b9b9b5; max-width: 34rem; font-size: 1.2rem; }
+
+/* =====================================================
+   CTA hover gradient, card noise, project depth
+   ===================================================== */
+:root {
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --cta-grad: linear-gradient(120deg, #1e45e1 0%, #6f4bff 55%, #ff6a4d 100%);
+}
+
+/* Buttons: gradient fades in on hover only */
+.btn, .bar__cta { position: relative; overflow: hidden; isolation: isolate; }
+.btn::before, .bar__cta::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--cta-grad); opacity: 0; transition: opacity .35s ease;
+}
+.btn:hover::before, .bar__cta:hover::before, .btn:focus-visible::before, .bar__cta:focus-visible::before { opacity: 1; }
+.btn--ink:hover, .btn--lamp:hover, .bar__cta:hover { background: var(--ink); color: #fff; }
+.btn--lamp:hover { background: var(--pop); }
+.btn--line:hover, .btn--ghost:hover { background: transparent; color: #fff; border-color: transparent; }
+
+/* Cards: fine grain */
+.card, .diff__grid li { background: var(--noise), rgba(255, 255, 255, .88); }
+.card__media { background: var(--noise), #efeeea; }
+
+/* Project depth: the card that is being covered settles back */
+.card { transform-origin: 50% 0; will-change: transform; }
+.card:hover { transform: none; }
+.card__info { opacity: calc(1 - var(--dp, 0) * .55); }
+@media (max-width: 900px) { .card__info { opacity: 1; } }
+
+/* Restore the stacking (an earlier layer had turned it into a plain relative box) */
+.card { position: sticky; }
+@media (max-width: 900px) { .card { position: relative; } }
+@media (prefers-reduced-motion: reduce) { .card { position: relative; } }
