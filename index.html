@@ -3,66 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sriramkumar M · UI/UX Designer</title>
-  <meta name="description" content="Sriramkumar M is a UI/UX designer. Projects: Smartstay, Thara Boutique, a Chrome extension and the Why UI library.">
-  <meta name="theme-color" content="#0a0f2c">
+  <title>Sriramkumar M · Product Designer</title>
+  <meta name="description" content="Sriramkumar M is a product designer with 2.5 years of experience, now at S3 Remotica Technologies. Projects: Smartstay, Thara Boutique, a Chrome extension and Why UI.">
+  <meta name="theme-color" content="#f3f3f1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
 
-  <header class="nav" aria-label="Main">
-    <a class="nav__brand" href="#top">Sriramkumar M</a>
-    <nav class="nav__links">
+  <header class="bar">
+    <a class="bar__name" href="#top">Sriramkumar M</a>
+    <nav class="bar__links" aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#about">About</a>
+      <a href="#path">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="hero" id="hero">
-      <div class="hero__photo">
-        <img src="assets/sriram.jpg" alt="Portrait of Sriramkumar M at night, standing beside a railing with streetlights behind him" width="853" height="1280" fetchpriority="high">
-      </div>
 
-      <div class="hero__copy">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__text">
+        <p class="hero__hi">Hi, I'm Sriram.</p>
         <h1 class="hero__title">
-          <span class="line"><span>Interfaces</span></span>
-          <span class="line"><span>that feel</span></span>
-          <span class="line"><span>obvious.</span></span>
+          <span class="line"><span>I make products</span></span>
+          <span class="line line--soft"><span>easy to use.</span></span>
         </h1>
-        <p class="hero__lede">
-          I'm Sriramkumar M, a UI/UX designer. Below are four projects: Smartstay, Thara Boutique, a Chrome extension and Why UI, my UI library.
-        </p>
+        <p class="hero__lede">Product designer with 2.5 years of experience. Now at S3 Remotica Technologies.</p>
         <div class="hero__cta">
-          <a class="btn btn--lamp" href="#work">See my work</a>
-          <a class="btn btn--ghost" href="mailto:raam.uix@gmail.com">Email me</a>
+          <a class="btn btn--ink" href="#work">See my work</a>
+          <a class="btn btn--line" href="#contact">Say hi</a>
         </div>
       </div>
+
+      <div class="hero__stage">
+        <div class="photo">
+          <img data-speed="-0.08" src="assets/sriram.jpg" alt="Sriramkumar M standing beside a railing at night with streetlights behind him" width="853" height="1280" fetchpriority="high">
+        </div>
+        <div class="fact fact--a" data-speed="0.12"><b>2.5</b> years</div>
+        <div class="fact fact--b" data-speed="-0.14"><b>2</b> companies</div>
+        <div class="fact fact--c" data-speed="0.2"><b>4</b> projects</div>
+      </div>
+    </section>
+
+    <!-- BELIEF -->
+    <section class="belief" aria-label="How I think">
+      <p class="belief__text" data-reveal>Good design does not shout. The user opens the screen, knows what to do, and does it. That is the whole job.</p>
     </section>
 
     <!-- WORK -->
     <section class="work" id="work" aria-labelledby="work-title">
-      <div class="section-head">
-        <h2 id="work-title">Selected work</h2>
-        <p>Four projects. Each card has room for a cover, a one-line summary, your role and the numbers that prove it worked.</p>
-      </div>
+      <h2 id="work-title" class="work__title">Work</h2>
 
-      <div class="grid">
+      <div class="stack">
 
         <!-- EDIT: Smartstay -->
-        <article class="card card--wide" id="smartstay">
-          <div class="card__media" data-ghost="Smartstay">
-            <span class="card__drop">Cover image or looping video</span>
-          </div>
-          <div class="card__body">
+        <article class="card" style="--i:0" id="smartstay">
+          <div class="card__info">
             <h3>Smartstay</h3>
-            <p class="slot">One line: what it is and who it is for.</p>
+            <p class="slot">One line: what it is and who uses it.</p>
             <dl class="facts">
               <div><dt>Role</dt><dd class="slot">Add role</dd></div>
               <div><dt>Year</dt><dd class="slot">Add year</dd></div>
@@ -73,17 +77,18 @@
               <li><b class="slot">00</b><span class="slot">What improved</span></li>
             </ul>
             <a class="card__link" href="#" aria-disabled="true">Case study link</a>
+          </div>
+          <div class="card__media" data-ghost="Smartstay">
+            <div class="card__inner" data-speed="0.06"></div>
+            <span class="card__drop">Cover image or looping video</span>
           </div>
         </article>
 
         <!-- EDIT: Thara Boutique -->
-        <article class="card" id="thara">
-          <div class="card__media" data-ghost="Thara">
-            <span class="card__drop">Cover image or looping video</span>
-          </div>
-          <div class="card__body">
+        <article class="card" style="--i:1" id="thara">
+          <div class="card__info">
             <h3>Thara Boutique</h3>
-            <p class="slot">One line: what it is and who it is for.</p>
+            <p class="slot">One line: what it is and who uses it.</p>
             <dl class="facts">
               <div><dt>Role</dt><dd class="slot">Add role</dd></div>
               <div><dt>Year</dt><dd class="slot">Add year</dd></div>
@@ -95,16 +100,17 @@
             </ul>
             <a class="card__link" href="#" aria-disabled="true">Case study link</a>
           </div>
+          <div class="card__media" data-ghost="Thara">
+            <div class="card__inner" data-speed="0.06"></div>
+            <span class="card__drop">Cover image or looping video</span>
+          </div>
         </article>
 
         <!-- EDIT: Chrome extension (add its real name) -->
-        <article class="card" id="extension">
-          <div class="card__media" data-ghost="Extension">
-            <span class="card__drop">Cover image or looping video</span>
-          </div>
-          <div class="card__body">
+        <article class="card" style="--i:2" id="extension">
+          <div class="card__info">
             <h3>Chrome extension</h3>
-            <p class="slot">One line: what it is and who it is for.</p>
+            <p class="slot">One line: what it is and who uses it.</p>
             <dl class="facts">
               <div><dt>Role</dt><dd class="slot">Add role</dd></div>
               <div><dt>Year</dt><dd class="slot">Add year</dd></div>
@@ -114,18 +120,19 @@
               <li><b class="slot">00K</b><span class="slot">Users or installs</span></li>
               <li><b class="slot">0.0</b><span class="slot">Store rating</span></li>
             </ul>
-            <a class="card__link" href="#" aria-disabled="true">Store or case study link</a>
+            <a class="card__link" href="#" aria-disabled="true">Store link</a>
+          </div>
+          <div class="card__media" data-ghost="Extension">
+            <div class="card__inner" data-speed="0.06"></div>
+            <span class="card__drop">Cover image or looping video</span>
           </div>
         </article>
 
         <!-- EDIT: Why UI -->
-        <article class="card card--wide" id="whyui">
-          <div class="card__media" data-ghost="Why UI">
-            <span class="card__drop">Cover image or looping video</span>
-          </div>
-          <div class="card__body">
+        <article class="card" style="--i:3" id="whyui">
+          <div class="card__info">
             <h3>Why UI</h3>
-            <p class="slot">One line: what it is and who it is for.</p>
+            <p class="slot">One line: what it is and who uses it.</p>
             <dl class="facts">
               <div><dt>Role</dt><dd class="slot">Add role</dd></div>
               <div><dt>Year</dt><dd class="slot">Add year</dd></div>
@@ -137,40 +144,47 @@
             </ul>
             <a class="card__link" href="#" aria-disabled="true">Library link</a>
           </div>
+          <div class="card__media" data-ghost="Why UI">
+            <div class="card__inner" data-speed="0.06"></div>
+            <span class="card__drop">Cover image or looping video</span>
+          </div>
         </article>
 
       </div>
-
-      <!-- Proof -->
-      <div class="proof">
-        <h2 class="proof__title">What people say</h2>
-        <figure class="quote">
-          <blockquote class="slot">Add a short testimonial here. Two sentences is plenty.</blockquote>
-          <figcaption class="slot">Name, role, company</figcaption>
-        </figure>
-        <figure class="quote">
-          <blockquote class="slot">Add a second testimonial here.</blockquote>
-          <figcaption class="slot">Name, role, company</figcaption>
-        </figure>
-      </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <div class="about__text">
-        <p>I'm Sriramkumar M. I design the screens people use every day, and the small details that make them easy to trust.</p>
-        <p class="slot">Add two lines: where you work or study, and what you care about most in a design.</p>
-      </div>
+    <!-- EXPERIENCE -->
+    <section class="path" id="path" aria-labelledby="path-title">
+      <h2 id="path-title">Where I've worked</h2>
+      <ol class="timeline">
+        <li>
+          <time>Apr 2025 to now</time>
+          <div><h3>Product Designer</h3><p>S3 Remotica Technologies</p></div>
+        </li>
+        <li>
+          <time>Mar 2024 to Feb 2025</time>
+          <div><h3>UI/UX Designer</h3><p>Roriri Soft</p></div>
+        </li>
+        <li>
+          <time>2020 to 2024</time>
+          <div><h3>BE Computer Science Engineering</h3><p>SCAD College of Engineering</p></div>
+        </li>
+      </ol>
+      <p class="path__note">I studied computer science, then moved to design. I know how a screen gets built, so my designs are easy for developers to ship.</p>
     </section>
 
     <!-- CONTACT -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Got a product that needs designing?</h2>
-      <a class="contact__mail" href="mailto:raam.uix@gmail.com">raam.uix@gmail.com</a>
-      <div class="contact__row">
-        <a class="btn btn--lamp" href="tel:+917604984118">Call 7604984118</a>
-        <a class="btn btn--ghost" href="https://wa.me/917604984118">Message on WhatsApp</a>
+      <div class="contact__box">
+        <h2 id="contact-title">Let's talk.</h2>
+        <a class="contact__mail" href="mailto:raam.uix@gmail.com">raam.uix@gmail.com</a>
+        <div class="contact__row">
+          <button class="btn btn--lamp" type="button" id="copy" data-text="raam.uix@gmail.com">Copy email</button>
+          <a class="btn btn--ghost" href="tel:+917604984118">Call 7604984118</a>
+          <a class="btn btn--ghost" href="https://wa.me/917604984118">WhatsApp</a>
+          <a class="btn btn--ghost" href="https://github.com/Sriramkumar77">GitHub</a>
+        </div>
+        <p class="sr" id="copy-status" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
