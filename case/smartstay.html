@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartStay case study · Sriramkumar M</title>
+  <meta name="description" content="How Sriramkumar M designed SmartStay, a hostel and PG management product, from problem to shipped screens.">
+  <meta name="theme-color" content="#f7f6f4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip" href="#problem">Skip to the case study</a>
+
+  <header class="bar">
+    <a class="bar__name" href="../index.html#work">Back to work</a>
+    <nav class="bar__links" aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#journey">Journey</a>
+      <a href="#wireframes">Wireframes</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#outcome">Outcome</a>
+    </nav>
+    <a class="bar__cta" href="../index.html#contact">Let's talk</a>
+  </header>
+
+  <main id="top" class="case">
+
+    <section class="c-hero" data-tone="work">
+      <h1>SmartStay, from chaos to control.</h1>
+      <p class="c-lede">A hostel and PG (paying guest) management platform that connects owners, staff and tenants through one product: from managing beds and collecting rent to handling complaints and settling deposits.</p>
+      <dl class="c-facts">
+        <div><dt>My role</dt><dd>Sole product designer: research, UX, UI, design system, motion, front-end contribution</dd></div>
+        <div><dt>Company</dt><dd>S3 Remotica Technologies</dd></div>
+        <div><dt>Timeline</dt><dd>2025 to present</dd></div>
+        <div><dt>Product surfaces</dt><dd>Web admin, console, owner app, tenant app</dd></div>
+        <div><dt>Status</dt><dd>Live across all four</dd></div>
+      </dl>
+      <figure class="c-shot c-shot--cover">
+        <img src="img/v2-dashboard.webp" alt="SmartStay version 2 dashboard with rooms, occupancy, tenants, advance held and billing summary" width="1728" height="1080" fetchpriority="high">
+      </figure>
+      <p class="c-note">Version 2 screens filled with sample data. All names, numbers and amounts are dummy.</p>
+    </section>
+
+    <div class="c-short rv">
+      <div><h2>Problem</h2><p>Rent, deposits, room availability and complaints ran on disconnected processes, phone calls and manual tracking.</p></div>
+      <div><h2>What I did</h2><p>Led design across four connected surfaces: workflows, redesign, design system and front-end contribution.</p></div>
+      <div><h2>Result</h2><p><strong>60%+</strong> improvement in rent collection, customer-reported.</p></div>
+    </div>
+
+    <section class="c-sec" data-tone="warm">
+      <h2>Where it started</h2>
+      <p class="c-lede">There was an existing web design that had never gone live. My first audit found three major problems.</p>
+      <ul class="c-audit">
+        <li class="rv">
+          <figure class="c-shot"><a href="img/old-home.webp"><img src="img/old-home.webp" alt="Old landing page with the headline Join, Promote, Earn" width="1440" height="699" loading="lazy"></a></figure>
+          <p><strong>Wrong message.</strong> The landing page promoted an affiliate programme instead of the hostel management product.</p>
+        </li>
+        <li class="rv">
+          <figure class="c-shot"><a href="img/old-users.webp"><img src="img/old-users.webp" alt="Old user list with a top bar and a sidebar repeating the same links" width="1440" height="702" loading="lazy"></a></figure>
+          <p><strong>Duplicated navigation.</strong> The top bar and sidebar repeated the same links.</p>
+        </li>
+        <li class="rv">
+          <figure class="c-shot"><a href="img/old-payments.webp"><img src="img/old-payments.webp" alt="Old payments page listing three payment gateways" width="1440" height="702" loading="lazy"></a></figure>
+          <p><strong>No rent collection workflow.</strong> Payments focused on connecting gateways, not on collecting rent.</p>
+        </li>
+      </ul>
+      <p class="c-after">The product needed more than a visual update. It needed to be redesigned around the daily operations of hostel and PG management.</p>
+    </section>
+
+    <section class="c-sec" id="problem" data-tone="how">
+      <h2>Many owners run a PG on the side.</h2>
+      <p class="c-lede">For many owners, hostel management is a second business. They cannot always be there to watch daily operations.</p>
+      <ul class="c-three">
+        <li class="rv"><h3>Owners are hard to reach</h3><p>Tenants and staff depend on phone calls to reach the person who makes decisions.</p></li>
+        <li class="rv"><h3>Staff chase money by hand</h3><p>Rent collection, reminders and pending payments are tracked manually.</p></li>
+        <li class="rv"><h3>Tenants have no clear record</h3><p>They need to see their payments, advance, complaints and check-out settlement.</p></li>
+      </ul>
+      <h3 class="c-h3">How I researched it</h3>
+      <p>I started by visiting PGs and speaking with owners, and followed up by phone. I wanted to know what happened beyond the software:</p>
+      <ul class="c-list"><li>How did owners track rent and pending payments?</li><li>How did staff manage room availability and check-ins?</li><li>How were complaints raised and followed up?</li><li>How were advances and deposits handled at check-out?</li></ul>
+      <p>I compared these needs with the unreleased web design to find where it was disconnected from real work. The key insight: <strong>owners needed visibility even when they were not at the property.</strong></p>
+    </section>
+
+    <section class="c-sec" data-tone="work">
+      <h2>Three users. One connected product.</h2>
+      <ul class="c-three">
+        <li class="rv"><h3>Owner</h3><p>Needs an overview of performance, occupancy, collections and pending tasks without visiting every day.</p></li>
+        <li class="rv"><h3>Staff</h3><p>Handles onboarding, room allocation, billing, payment records and complaints.</p></li>
+        <li class="rv"><h3>Tenant</h3><p>Needs rent details, payment records, services and complaint updates without phoning anyone.</p></li>
+      </ul>
+      <p class="c-after">The challenge was not designing three interfaces. It was making sure each person could complete their part of the same workflow.</p>
+      <blockquote class="c-brief rv">The core idea: <strong>let someone who is rarely there see money, beds and complaints, and act, without phoning anyone.</strong></blockquote>
+    </section>
+
+    <section class="c-sec" id="journey" data-tone="how">
+      <h2>The journey, and where it hurt.</h2>
+      <ol class="c-journey">
+        <li class="rv"><h3>1. Tenant onboarding</h3><p><b>Pain</b> Details, room allocation and advance were recorded by hand.</p><p><b>Design</b> A structured flow to add a tenant, assign a room and bed, and record the advance.</p></li>
+        <li class="rv"><h3>2. Rent collection</h3><p><b>Pain</b> Reminders went by phone and balances were not always clear.</p><p><b>Design</b> Recurring bills, payment records and clear paid and pending status.</p></li>
+        <li class="rv"><h3>3. Complaints</h3><p><b>Pain</b> Said verbally and easily forgotten.</p><p><b>Design</b> A record with priority, assigned person and status.</p></li>
+        <li class="rv"><h3>4. Check-out</h3><p><b>Pain</b> Refunds were hard to understand and often unexplained.</p><p><b>Design</b> A settlement that explains deductions, pending bills and the final amount.</p></li>
+      </ol>
+      <h3 class="c-h3">Core flow: rent, from bill to proof</h3>
+      <ol class="c-flow">
+        <li>Management raises the bill</li><li>Tenant views it in the app</li><li>Tenant pays</li><li>Receipt is recorded</li><li>Owner sees collected and outstanding</li>
+      </ol>
+      <h3 class="c-h3">My process</h3>
+      <ol class="c-flow">
+        <li>Research and audit</li><li>Workflow mapping</li><li>Wireframes</li><li>Figma UI design</li><li>Design system</li><li>Front-end contribution</li><li>Validation</li>
+      </ol>
+    </section>
+
+    <section class="c-sec" id="wireframes" data-tone="warm">
+      <h2>Structure first, colour later.</h2>
+      <p class="c-lede">Before visual design, I worked on structure, so that each screen answers one question: How is my PG doing today? Which beds are free, occupied or reserved? How was the final amount calculated?</p>
+      <div class="c-wires">
+        <figure class="rv">
+          <svg viewBox="0 0 320 220" role="img" aria-label="Wireframe of the dashboard: side menu, four fact cards, billing summary and follow-up list"><rect class="bx" x="1" y="1" width="318" height="218" rx="10"/><rect class="fl" x="10" y="10" width="52" height="200" rx="6"/><g class="bx"><rect x="72" y="34" width="54" height="56" rx="5"/><rect x="132" y="34" width="54" height="56" rx="5"/><rect x="192" y="34" width="54" height="56" rx="5"/><rect x="252" y="34" width="56" height="56" rx="5"/><rect x="72" y="100" width="114" height="108" rx="5"/><rect x="192" y="100" width="116" height="108" rx="5"/></g><text x="72" y="24">How is my PG today?</text><text x="80" y="118">Collected / due</text><text x="200" y="118">Follow up</text></svg>
+          <figcaption>Dashboard</figcaption>
+        </figure>
+        <figure class="rv">
+          <svg viewBox="0 0 320 220" role="img" aria-label="Wireframe of rooms: floor rail, filter chips and room cards with beds"><rect class="bx" x="1" y="1" width="318" height="218" rx="10"/><g class="fl"><rect x="10" y="34" width="70" height="30" rx="5"/><rect x="10" y="70" width="70" height="30" rx="5"/><rect x="10" y="106" width="70" height="30" rx="5"/></g><g class="bx"><rect x="92" y="34" width="44" height="16" rx="8"/><rect x="142" y="34" width="44" height="16" rx="8"/><rect x="192" y="34" width="44" height="16" rx="8"/><rect x="92" y="62" width="130" height="90" rx="6"/><rect x="104" y="100" width="22" height="26" rx="4"/><rect x="132" y="100" width="22" height="26" rx="4"/><rect x="160" y="100" width="22" height="26" rx="4"/><rect x="188" y="100" width="22" height="26" rx="4"/></g><text x="92" y="24">Which bed is free?</text><text x="102" y="84">Room R1</text></svg>
+          <figcaption>Rooms and beds</figcaption>
+        </figure>
+        <figure class="rv">
+          <svg viewBox="0 0 320 220" role="img" aria-label="Wireframe of final settlement: tenant summary, deductions, pending bills and refund total"><rect class="bx" x="1" y="1" width="318" height="218" rx="10"/><rect class="fl" x="10" y="10" width="82" height="200" rx="6"/><g class="bx"><rect x="104" y="34" width="204" height="36" rx="5"/><rect x="104" y="76" width="204" height="36" rx="5"/><rect x="104" y="118" width="204" height="48" rx="5"/></g><rect class="pop" x="104" y="174" width="204" height="34" rx="5"/><text x="104" y="24">Why this refund?</text><text x="112" y="56">Deductions</text><text x="112" y="98">Pending bills</text><text x="112" y="140">Rent for days stayed</text><text class="on" x="112" y="196">Refund total</text></svg>
+          <figcaption>Final settlement</figcaption>
+        </figure>
+      </div>
+      <p class="c-note">Wireframes are redrawn for presentation.</p>
+    </section>
+
+    <section class="c-sec" id="decisions" data-tone="work">
+      <h2>Four decisions that shaped SmartStay.</h2>
+
+      <h3 class="c-h3">1. Beds became something you can see</h3>
+      <p>I moved floors into a side rail, each with its occupancy level, and gave every bed a status: occupied, vacant, reserved, on notice or overdue. Rooms can be 3, 4, 5 or 6 sharing and still read the same way. Availability is now quick to scan. Drag to compare with the old screen.</p>
+      <figure class="compare" style="--x:50%">
+        <img src="img/v2-rooms.webp" alt="Version 2 rooms screen: three floors, with 3, 4, 5 and 6 sharing rooms and a status on every bed" width="1728" height="1080" loading="lazy">
+        <img class="compare__old" src="img/old-rooms.webp" alt="Old rooms screen with floor tabs and bed tiles" width="1440" height="702" loading="lazy">
+        <span class="compare__tag compare__tag--l" aria-hidden="true">Before</span>
+        <span class="compare__tag compare__tag--r" aria-hidden="true">After</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the old and new rooms screen">
+      </figure>
+
+      <h3 class="c-h3">2. The dashboard answers before it decorates</h3>
+      <p>My first dashboard leaned on charts and looked good, but did not say what the owner needed to act on. In Version 2 I put operational information first:</p>
+      <ul class="c-list"><li>Key property information</li><li>Occupancy and room availability</li><li>Money collected and outstanding</li><li>Pending items to follow up</li></ul>
+      <div class="c-pair c-pair--top">
+        <figure class="c-shot rv"><a href="img/v1-dashboard.webp"><img src="img/v1-dashboard.webp" alt="First redesigned dashboard with totals and charts" width="1440" height="985" loading="lazy"></a><figcaption>First version</figcaption></figure>
+        <figure class="c-shot rv"><a href="img/v2-dashboard.webp"><img src="img/v2-dashboard.webp" alt="Version 2 dashboard" width="1728" height="1080" loading="lazy"></a><figcaption>Version 2</figcaption></figure>
+      </div>
+
+      <h3 class="c-h3">3. Money shows its working</h3>
+      <p>Talking with owners, I learned the settlement was confusing. It had grown feature by feature, so the final amount was hard to follow. I used their feedback to refine the second version: it starts by saying who pays whom, then breaks down the calculation. This is one of the last money moments between a property and a tenant.</p>
+      <p>Across billing, payments and settlement, every money screen has to say:</p>
+      <ul class="c-list"><li>What is due</li><li>What is already paid</li><li>What is outstanding</li><li>How adjustments change the final amount</li><li>What to do next</li></ul>
+      <div class="c-pair c-pair--top">
+        <figure class="c-shot rv"><a href="img/checkout-v1.webp"><img src="img/checkout-v1.webp" alt="First check-out screen with one deduction and a refund total" width="990" height="669" loading="lazy"></a><figcaption>First version: one number</figcaption></figure>
+        <figure class="c-shot rv"><a href="img/v2-settlement.webp"><img src="img/v2-settlement.webp" alt="Version 2 final settlement: amount to collect, what was applied, refunds and a dated statement" width="1728" height="1064" loading="lazy"></a><figcaption>Version 2: who pays, how much, and why</figcaption></figure>
+      </div>
+      <div class="c-pair c-pair--top">
+        <figure class="c-shot rv"><a href="img/v2-bills.webp"><img src="img/v2-bills.webp" alt="Version 2 invoices table with invoice date, due date, amount and balance" width="1728" height="1080" loading="lazy"></a><figcaption>Bills table: every invoice with its amount and due</figcaption></figure>
+        <figure class="c-shot rv"><a href="img/v2-bill-overview.webp"><img src="img/v2-bill-overview.webp" alt="Version 2 bill overview: bill list, total, amount due, record payment and the invoice preview" width="1728" height="1080" loading="lazy"></a><figcaption>Bill overview: the invoice and what to do next</figcaption></figure>
+      </div>
+
+      <h3 class="c-h3">4. A complaint cannot disappear</h3>
+      <p>The old design used tall cards, so it was hard to scan complaints and spot the urgent ones. Structured rows now show priority, age, assigned person and status.</p>
+      <figure class="c-shot rv"><a href="img/v2-complaints.webp"><img src="img/v2-complaints.webp" alt="Version 2 complaint table with tenant, priority, age, assignee and status" width="1728" height="1080" loading="lazy"></a><figcaption>Complaint table: what is urgent and who has it</figcaption></figure>
+      <figure class="c-shot rv"><a href="img/v2-complaint-overview.webp"><img src="img/v2-complaint-overview.webp" alt="Version 2 complaint overview opened beside the table, with status, overdue warning, what the tenant reported and actions" width="1728" height="1080" loading="lazy"></a><figcaption>Complaint overview: opened beside the list, so the queue stays in view</figcaption></figure>
+
+      <h3 class="c-h3">Tenants: a table, cards and one profile</h3>
+      <p>The table is for comparing rent and check-in dates. Cards are for finding a person quickly. The profile brings their dues, advance, stay and pending steps into one place.</p>
+      <figure class="c-shot rv"><a href="img/v2-tenants.webp"><img src="img/v2-tenants.webp" alt="Version 2 tenant table with status, check-in, mobile, stay area and rent" width="1728" height="1080" loading="lazy"></a><figcaption>Tenant table</figcaption></figure>
+      <div class="c-pair c-pair--top">
+        <figure class="c-shot rv"><a href="img/v2-tenant-cards.webp"><img src="img/v2-tenant-cards.webp" alt="Version 2 tenant card view with status, floor, room and bed" width="1728" height="1080" loading="lazy"></a><figcaption>Tenant card view</figcaption></figure>
+        <figure class="c-shot rv"><a href="img/v2-tenant-overview.webp"><img src="img/v2-tenant-overview.webp" alt="Version 2 tenant overview with outstanding due, wallet, advance held, stay details and quick actions" width="1728" height="1080" loading="lazy"></a><figcaption>Tenant overview</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="c-sec" data-tone="work">
+      <h2>Designing the rules behind the screens.</h2>
+      <p class="c-lede">Giving everyone the same interface and access would add needless complexity. I designed role-specific experiences and joined product and engineering discussions on access and permissions.</p>
+      <p class="c-after">For each role I considered two things: <strong>what they can see and what they can do.</strong> That makes roles a matter of product behaviour and access control, not only navigation.</p>
+
+      <h3 class="c-h3">Setup follows dependencies, not a flat checklist</h3>
+      <p>Some things must exist before daily work can start. I helped structure that order.</p>
+      <ol class="c-flow">
+        <li>Create a property</li><li>Admin profile and signature</li><li>Required settings</li><li>Billing and electricity rules</li><li>Floors, rooms and beds</li><li>Banking</li>
+      </ol>
+      <p class="c-after">Banking comes before the money operations that rely on it, and billing templates before the first bill.</p>
+    </section>
+
+    <section class="c-sec" id="apps" data-tone="how">
+      <h2>One product, in the hands of each person.</h2>
+      <p class="c-lede">All four surfaces are live. Each serves a different need in the same system.</p>
+      <ul class="c-three c-two">
+        <li class="rv"><h3>Web admin</h3><p>Property setup, tenants, rooms and beds, billing, payments, expenses and reports.</p></li>
+        <li class="rv"><h3>Console</h3><p>Operational oversight and administration.</p></li>
+        <li class="rv"><h3>Owner app</h3><p>Business information, occupancy, collections and key actions while away.</p></li>
+        <li class="rv"><h3>Tenant app</h3><p>Stay details, bills, services and complaints.</p></li>
+      </ul>
+      <div class="c-phones">
+        <figure class="rv"><img src="img/owner-home.webp" alt="Owner app home with room and bed counts and quick actions" width="393" height="851" loading="lazy"><figcaption>Owner: quick actions</figcaption></figure>
+        <figure class="rv"><img src="img/owner-analytics.webp" alt="Owner app occupancy trend chart" width="393" height="851" loading="lazy"><figcaption>Owner: occupancy</figcaption></figure>
+        <figure class="rv"><img src="img/tenant-home.webp" alt="Tenant app home with rent, electricity bill, requests and complaints" width="389" height="1298" loading="lazy"><figcaption>Tenant: home</figcaption></figure>
+        <figure class="rv"><img src="img/tenant-checkout.webp" alt="Tenant app after check-out" width="780" height="1688" loading="lazy"><figcaption>Tenant: after check-out</figcaption></figure>
+      </div>
+      <h3 class="c-h3">The tenant app, reorganised</h3>
+      <p>Complaints and amenities were one long list. I split them into tabs and showed amenity prices, so tenants can see what is on offer.</p>
+      <div class="c-phones c-phones--two">
+        <figure class="rv"><img src="img/tenant-old.webp" alt="Earlier tenant services screen mixing complaints and amenities" width="390" height="844" loading="lazy"><figcaption>Before</figcaption></figure>
+        <figure class="rv"><img src="img/tenant-services.webp" alt="Tenant services screen with separate tabs" width="390" height="844" loading="lazy"><figcaption>After</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="c-sec" data-tone="warm">
+      <h2>A design system, so four surfaces feel like one.</h2>
+      <div class="c-system">
+        <div>
+          <p>As the sole product designer, I built and maintain the system for web and mobile:</p>
+          <ul class="c-list"><li>Colour, typography, spacing and visual foundations</li><li>Buttons, inputs, chips, tabs and cards</li><li>Pop-ups, action sheets, steppers and navigation</li><li>Consistent status colours and interaction patterns</li><li>Motion design and reusable patterns</li></ul>
+        </div>
+        <figure class="c-shot rv"><a href="img/ds-colors.webp"><img src="img/ds-colors.webp" alt="SmartStay colour scales" width="906" height="1200" loading="lazy"></a></figure>
+      </div>
+    </section>
+
+    <section class="c-sec" data-tone="how">
+      <h2>From Figma to a working interface.</h2>
+      <p class="c-lede">I contributed to front-end UI with existing components, layouts, interactions and states, and reviewed the build against the design.</p>
+      <ul class="c-list"><li>Component reuse and consistency</li><li>Responsive layout behaviour</li><li>Interactive states and validation</li><li>Empty, loading and error conditions</li><li>Unusual content and data combinations</li><li>Gaps between Figma and the built screen</li></ul>
+      <p>It made handoff continuous: I now think about behaviour and reusable components earlier.</p>
+
+      <h3 class="c-h3">How design decisions were reviewed</h3>
+      <p>Internal product and management reviews brought requirements and build limits into design decisions. Owner conversations shaped specific iterations, such as the settlement redesign. I treat feedback as input, not the first direction as final.</p>
+    </section>
+
+    <section class="c-sec" id="outcome" data-tone="contact">
+      <h2>Outcome</h2>
+      <p class="c-big rv"><strong>60%+</strong> improvement in rent collection, reported by customers.</p>
+      <p class="c-note">Customer-reported, not independently measured. The baseline and comparison period were not available when this was written.</p>
+      <p class="c-after">SmartStay is live across four surfaces, connecting owners, staff and tenants.</p>
+      <ul class="c-three c-two">
+        <li class="rv"><h3>Better visibility</h3><p>Owners and staff see occupancy, collections and pending dues.</p></li>
+        <li class="rv"><h3>Structured complaints</h3><p>Each has a priority, an owner and a status.</p></li>
+        <li class="rv"><h3>Clearer money moments</h3><p>Deductions and final amounts are easier to understand.</p></li>
+        <li class="rv"><h3>One consistent product</h3><p>A shared design system supports web and mobile.</p></li>
+      </ul>
+      <h3 class="c-h3">What this project taught me</h3>
+      <p>Designing SaaS means understanding the rules behind the screens, the dependencies between workflows, the responsibilities of each user and the limits of implementation. My role grew across product thinking, UX, UI, design systems and front-end collaboration.</p>
+      <p class="c-after"><strong>Design the complete experience around how the product actually operates, not just how it looks in Figma.</strong></p>
+    </section>
+
+    <section class="c-end">
+      <h2>Want the longer story? Ask me.</h2>
+      <div class="hero__cta">
+        <a class="btn btn--ink" href="../index.html#contact">Say hi</a>
+        <a class="btn btn--line" href="../index.html#work">Back to work</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Sriramkumar M · Product Designer</span>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script>
+    document.querySelectorAll('.compare').forEach((box) => {
+      box.querySelector('input').addEventListener('input', (e) => box.style.setProperty('--x', e.target.value + '%'));
+    });
+  </script>
+</body>
+</html>
