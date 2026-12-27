@@ -115,7 +115,6 @@
   // ---- Scroll-linked work: progress bar, parallax, word light-up, timeline line
   const bar = document.querySelector('.progress');
   const depth = reduce || window.innerWidth < 720 ? [] : [...document.querySelectorAll('[data-speed]')];
-  const cards = reduce || window.innerWidth < 900 ? [] : [...document.querySelectorAll('.stack .card:not(.card--wide)')];
   const hero = document.querySelector('.hero');
   const heroPinned = !reduce && window.matchMedia('(min-width: 900px) and (min-height: 720px)').matches;
   const ghosts = reduce || window.innerWidth < 720 ? [] : [...document.querySelectorAll('.card__media')];
@@ -148,22 +147,11 @@
       el.style.transform = `translate3d(0, ${(d * parseFloat(el.dataset.speed)).toFixed(1)}px, 0)`;
     }
 
-    // Project stack: each card settles back as the next one slides over it
-    for (let i = 0; i < cards.length - 1; i++) {
-      const a = cards[i].getBoundingClientRect();
-      const b = cards[i + 1].getBoundingClientRect();
-      if (a.bottom < -100 || a.top > vh) continue;
-      const dp = clamp(1 - (b.top - a.top - 17) / (a.height * 0.85));
-      cards[i].style.transform = dp > 0 ? `scale(${(1 - dp * 0.05).toFixed(4)}) translateY(${(dp * -8).toFixed(1)}px)` : '';
-      cards[i].style.setProperty('--dp', dp.toFixed(3));
-    }
-
     // Project covers: the name inside each frame drifts against the scroll
     for (const m of ghosts) {
       const box = m.getBoundingClientRect();
       if (box.bottom < -200 || box.top > vh + 200) continue;
-      const dp = parseFloat(m.parentElement.style.getPropertyValue('--dp')) || 0;
-      m.style.setProperty('--ty', `${((box.top + box.height / 2 - vh / 2) * -0.14 - dp * 36).toFixed(1)}px`);
+      m.style.setProperty('--ty', `${((box.top + box.height / 2 - vh / 2) * -0.14).toFixed(1)}px`);
     }
 
     if (!reduce) {

@@ -17,7 +17,7 @@ Strategy before screens. Know who uses it, what they are stuck on, and what bett
 ## Selected work
 Lead line: Start with SmartStay. It's the one I work on every day.
 SmartStay, hostel and PG management SaaS. Only product designer: new design language and design system across web admin, console, owner app and tenant app. Customer-reported 60%+ improvement in rent collection. Case study: `case/smartstay.html`.
-Coming soon: Thara Boutique, PixelProbe (Chrome extension), Why UI.
+Completed, case study later: Thara Boutique. Cooking, serving soon: PixelProbe (Chrome extension), Why UI.
 
 ## How I work
 1. Clear first, pretty second.

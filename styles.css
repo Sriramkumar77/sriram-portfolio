@@ -635,3 +635,9 @@ body[data-tone="contact"] { --c1: #fbe3d8; --c2: #e6e4fb; --c3: #e3eefb; }
 /* Status tag on unfinished projects */
 .status { justify-self: start; padding: .35rem .8rem; border: 1px solid currentColor; border-radius: 999px; font-size: .85rem; font-weight: 600; color: #1e45e1; }
 .stack .card:not(.card--wide) { background-color: #fff; }
+
+/* Project cards sit one below another with a clear gap, no overlapping stack */
+.stack { gap: 2.5rem; }
+.stack .card { position: relative; top: auto; }
+.sheet { background-color: #f7f7f5; }
+.upcoming { margin-top: 1.5rem; text-align: center; font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
