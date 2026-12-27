@@ -631,3 +631,7 @@ body[data-tone="contact"] { --c1: #fbe3d8; --c2: #e6e4fb; --c3: #e3eefb; }
 .cform__status.err { color: #c0392b; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 900px) { .contact__box { grid-template-columns: 1fr; } }
+
+/* Status tag on unfinished projects */
+.status { justify-self: start; padding: .35rem .8rem; border: 1px solid currentColor; border-radius: 999px; font-size: .85rem; font-weight: 600; color: #1e45e1; }
+.stack .card:not(.card--wide) { background-color: #fff; }
